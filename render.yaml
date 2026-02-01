@@ -1,0 +1,13 @@
+# Render Configuration
+# This file tells Render how to deploy the app
+
+services:
+  - type: web
+    name: cart-form
+    runtime: node
+    startCommand: npm install && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000

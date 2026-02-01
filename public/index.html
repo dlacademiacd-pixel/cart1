@@ -1,0 +1,323 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Formulaire Carte Étudiant</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 600px;
+      width: 100%;
+      padding: 40px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .header h1 {
+      color: #2c3e50;
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    .header p {
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+    label {
+      display: block;
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    input[type="file"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    input[type="file"] {
+      padding: 8px;
+      cursor: pointer;
+    }
+    .photo-preview {
+      margin-top: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 120px;
+    }
+    .photo-preview img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border: 2px solid #667eea;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+    .btn-admin {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.3s;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-admin:hover {
+      background: #667eea;
+      transform: scale(1.05);
+    }
+    .message {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+  <a href="/admin" class="btn-admin" title="Accès Admin">👤 Admin</a>
+
+  <div class="container">
+    <div class="header">
+      <h1>📋 Formulaire Carte Étudiant</h1>
+      <p>Complétez vos informations ci-dessous</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <form id="stuForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>NOM *</label>
+          <input type="text" name="nom" required>
+        </div>
+        <div class="form-group">
+          <label>POST NOM *</label>
+          <input type="text" name="post_nom" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>PRENOM *</label>
+        <input type="text" name="prenom" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>NAISSANCE (LIEU)</label>
+          <input type="text" name="naissance_place" placeholder="Ex: Kinshasa">
+        </div>
+        <div class="form-group">
+          <label>NAISSANCE (DATE)</label>
+          <input type="date" name="naissance_date">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>SEXE</label>
+          <select name="sexe">
+            <option value="">-- Sélectionner --</option>
+            <option>MASCULIN</option>
+            <option>FEMININ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>MATRICULE</label>
+          <input type="text" name="matricule" placeholder="Ex: 054/2024">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>SECTION</label>
+          <input type="text" name="section" placeholder="Ex: SAGE-FEMME">
+        </div>
+        <div class="form-group">
+          <label>PROMOTION</label>
+          <input type="text" name="promotion" placeholder="Ex: L2 SAFE">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>ADRESSE</label>
+        <input type="text" name="adresse" placeholder="Ex: Bangala 20, Q. Révolution">
+      </div>
+
+      <div class="form-group form-row full">
+        <label>PHOTO *</label>
+        <input type="file" name="photo" accept="image/*" required>
+        <div id="photoPreview"></div>
+      </div>
+
+      <button type="submit" class="btn-submit">✉️ Envoyer</button>
+    </form>
+  </div>
+
+  <script>
+    const photoInput = document.querySelector('input[name="photo"]');
+    const photoPreview = document.getElementById('photoPreview');
+    const form = document.getElementById('stuForm');
+    const msgDiv = document.getElementById('message');
+
+    // Twilio integration removed — form is available by default.
+
+    photoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          photoPreview.innerHTML = `<div class="photo-preview"><img src="${evt.target.result}" alt="preview"></div>`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      msgDiv.style.display = 'none';
+
+      const photoFile = photoInput.files[0];
+      if (!photoFile) {
+        msgDiv.textContent = 'Veuillez sélectionner une photo';
+        msgDiv.className = 'message error';
+        msgDiv.style.display = 'block';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('nom', document.querySelector('input[name="nom"]').value);
+      formData.append('post_nom', document.querySelector('input[name="post_nom"]').value);
+      formData.append('prenom', document.querySelector('input[name="prenom"]').value);
+      formData.append('naissance_place', document.querySelector('input[name="naissance_place"]').value);
+      formData.append('naissance_date', document.querySelector('input[name="naissance_date"]').value);
+      formData.append('sexe', document.querySelector('select[name="sexe"]').value);
+      formData.append('matricule', document.querySelector('input[name="matricule"]').value);
+      formData.append('section', document.querySelector('input[name="section"]').value);
+      formData.append('promotion', document.querySelector('input[name="promotion"]').value);
+      formData.append('adresse', document.querySelector('input[name="adresse"]').value);
+      formData.append('photo', photoFile);
+
+      try {
+        const res = await fetch('/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const j = await res.json();
+        if (!j.ok) {
+          msgDiv.innerHTML = `<strong>Erreur:</strong> ${j.error || 'unknown'}`;
+          msgDiv.className = 'message error';
+          msgDiv.style.display = 'block';
+          return;
+        }
+
+        msgDiv.textContent = '✅ Données et photo enregistrées !';
+        msgDiv.className = 'message success';
+        msgDiv.style.display = 'block';
+
+        // If server returned a WhatsApp URL, open it so the user can send the message
+        if (j.whatsappUrl) {
+          try {
+            window.open(j.whatsappUrl, '_blank');
+          } catch (e) {
+            // fallback: set location
+            window.location.href = j.whatsappUrl;
+          }
+        }
+
+        setTimeout(() => {
+          document.getElementById('stuForm').reset();
+          photoPreview.innerHTML = '';
+          msgDiv.style.display = 'none';
+        }, 2000);
+      } catch (err) {
+        msgDiv.textContent = 'Erreur réseau: ' + err.message;
+        msgDiv.className = 'message error';
+        msgDiv.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</body>
+<!-- Elfsight WhatsApp Chat -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-37dd73c0-5761-43d8-be52-d96220339547" data-elfsight-app-lazy></div>
+</html>
+</html>
